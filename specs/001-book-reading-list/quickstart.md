@@ -3,27 +3,26 @@
 **Feature**: [spec.md](./spec.md) | **Plan**: [plan.md](./plan.md) | **Date**: 2026-11-24
 
 This guide shows how to run the feature and check that it works end to end. API details are in
-[contracts/openapi.yaml](./contracts/openapi.yaml); field rules are in
+[contracts/openapi.json](./contracts/openapi.json); field rules are in
 [data-model.md](./data-model.md).
 
 ## Prerequisites
 
 - Node.js 24 LTS and npm (`node --version`, `npm --version`).
-- Docker with Compose (for the local MongoDB only; tests do not need Docker).
+- MongoDB 8 running locally or a hosted MongoDB instance; set `MONGODB_URI` in `.env`.
 
 ## Setup
 
 ```bash
 npm install                    # installs all workspaces; sets up the husky commit-msg hook
 cp .env.example .env           # MONGODB_URI=mongodb://localhost:27017/reading-list, PORT=3000
-docker compose up -d mongo     # starts MongoDB 8 on localhost:27017
-npm run generate -w packages/shared   # generates API types from openapi.yaml
+npm run generate -w packages/shared   # generates API types from openapi.json
 ```
 
 ## Run automated checks (the merge gates)
 
 ```bash
-npm test             # unit, API, and component tests (in-memory MongoDB, no Docker needed)
+npm test             # unit, API, and component tests (in-memory MongoDB)
 npm run typecheck    # tsc --noEmit in every package, zero errors expected
 npm run lint         # ESLint, zero errors expected
 ```
@@ -41,8 +40,7 @@ Open http://localhost:5173. The app has two pages: the book list at `/` and the 
 
 ## Manual validation scenarios
 
-Each scenario maps to the spec. Start with an empty `books` collection
-(`docker compose down -v && docker compose up -d mongo` resets it).
+Each scenario maps to the spec. Use a separate test database with an empty `books` collection.
 
 | # | Steps | Expected result | Spec |
 |---|-------|-----------------|------|

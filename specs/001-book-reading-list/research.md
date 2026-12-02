@@ -23,7 +23,7 @@ MongoDB through Mongoose. This file records the remaining choices.
 
 ## R3. Single source for API types and request validation
 
-- **Decision**: a hand-written OpenAPI 3.1 file in `packages/shared/openapi.yaml` is the source of
+- **Decision**: a hand-written OpenAPI 3.1 file in `packages/shared/openapi.json` is the source of
   truth. `openapi-typescript` generates `api-types.ts` from it. The backend uses
   `express-openapi-validator` to validate every request against the same file, and turns on
   response validation in the test environment.
@@ -129,18 +129,16 @@ MongoDB through Mongoose. This file records the remaining choices.
   answered by MSW (Mock Service Worker) handlers that use the contract examples. Slice reducers,
   selectors, and `lib/` functions get plain unit tests.
 - **Rationale**: one test runner for the whole repository; in-memory MongoDB satisfies the
-  "isolated test database" rule and needs no Docker in CI. MSW tests the real RTK Query code path
+  "isolated test database" rule and starts its own isolated database. MSW tests the real RTK Query code path
   instead of replacing it.
 - **Alternatives considered**: Jest (slower TypeScript/ESM setup); a MongoDB container in tests
-  (needs Docker in CI); mocking RTK Query hooks directly (would skip the refetch behavior that
+  (requires external infrastructure); mocking RTK Query hooks directly (would skip the refetch behavior that
   FR-013 requires).
 
-## R11. Local MongoDB for development
+## R11. MongoDB for development
 
-- **Decision**: `docker-compose.yml` with the official `mongo:8` image and a named volume.
-- **Rationale**: MongoDB is not installed locally; Docker is. One command starts the database.
-- **Alternatives considered**: MongoDB Atlas free tier (needs accounts and network access);
-  installing `mongod` on each machine.
+- **Decision**: use a local MongoDB 8 service or a hosted MongoDB instance via `MONGODB_URI`.
+- **Rationale**: project owner requested removal of Docker configuration.
 
 ## R12. Lint and commit rules
 

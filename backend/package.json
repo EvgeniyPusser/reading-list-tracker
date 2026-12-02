@@ -1,0 +1,15 @@
+{
+  "name": "backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=../.env src/server.ts"
+  },
+  "dependencies": {
+    "@reading-list/shared": "*",
+    "dotenv": "^17.0.0",
+    "express": "^5.0.0",
+    "express-openapi-validator": "^5.0.0",
+    "mongoose": "^8.0.0"
+  }
+}
